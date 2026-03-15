@@ -1,0 +1,22 @@
+{
+  "name": "@types/chrome-web-ai",
+  "version": "0.1.0",
+  "description": "TypeScript definitions for Chrome Web AI APIs",
+  "types": "index.d.ts",
+  "keywords": [
+    "typescript",
+    "types",
+    "web-ai",
+    "chrome-ai",
+    "built-in-ai"
+  ],
+  "author": "Kevin Uehara",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "test": "npm run typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

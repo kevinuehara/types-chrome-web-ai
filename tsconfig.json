@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "strict": true,
+    "lib": ["ES2020", "DOM"]
+  },
+  "include": ["index.d.ts"]
+}
