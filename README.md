@@ -1,16 +1,26 @@
-# @types/chrome-web-ai
+# chrome-web-ai-types
 
 TypeScript definitions for **Chrome’s built-in AI APIs** (Summarizer, Writer, Rewriter, Proofreader, Translator, Language Detector, and Prompt API). Works with TypeScript, React, Angular, Vue, and any project using TypeScript.
 
 ## Installation
 
 ```bash
-npm install @types/chrome-web-ai
+npm install chrome-web-ai-types
 # or
-yarn add @types/chrome-web-ai
+yarn add chrome-web-ai-types
 # or
-pnpm add @types/chrome-web-ai
+pnpm add chrome-web-ai-types
 ```
+
+### Reference the types in your project
+
+For the global types (`Summarizer`, `Writer`, `Translator`, etc.) to be recognized, add this at the **top of a TypeScript file** that uses the APIs (or in a global `.d.ts` in your project):
+
+```ts
+/// <reference types="chrome-web-ai-types" />
+```
+
+Example: in a React component, Angular service, or Vue component that calls the APIs, put that line before any other code. Alternatively, add it once in a file like `src/global.d.ts` or `types/global.d.ts` so all files in the project get the types.
 
 ## Requirements
 
@@ -20,16 +30,16 @@ pnpm add @types/chrome-web-ai
 
 ## APIs covered
 
-| API | Description |
-|-----|-------------|
-| **Summarizer** | Summarize text (key-points, tldr, teaser, headline) |
-| **Writer** | Generate text (tone, format, length) |
-| **Rewriter** | Rewrite text (tone, format, length) |
-| **Proofreader** | Grammar and spelling review |
-| **Translator** | Translate between languages |
-| **LanguageDetector** | Detect text language |
-| **LanguageModel** (Prompt API) | Prompts and sessions with Gemini Nano |
-| **window.ai** | `createLanguageModel()` (legacy) |
+| API                            | Description                                         |
+| ------------------------------ | --------------------------------------------------- |
+| **Summarizer**                 | Summarize text (key-points, tldr, teaser, headline) |
+| **Writer**                     | Generate text (tone, format, length)                |
+| **Rewriter**                   | Rewrite text (tone, format, length)                 |
+| **Proofreader**                | Grammar and spelling review                         |
+| **Translator**                 | Translate between languages                         |
+| **LanguageDetector**           | Detect text language                                |
+| **LanguageModel** (Prompt API) | Prompts and sessions with Gemini Nano               |
+| **window.ai**                  | `createLanguageModel()` (legacy)                    |
 
 All expose `availability()`, `create(options?)`, streaming where applicable, and language options when documented.
 
@@ -133,55 +143,7 @@ export function SummarizerDemo() {
 
 In React + Vite or Create React App, a `tsconfig` with `"lib": ["ES2020", "DOM"]` is enough.
 
----
-
-### Angular
-
-Install the package; global types apply across the Angular project.
-
-```bash
-npm install @types/chrome-web-ai
-```
-
-```ts
-// src/app/services/ai-translator.service.ts
-import { Injectable } from "@angular/core";
-
-@Injectable({ providedIn: "root" })
-export class AITranslatorService {
-  async translate(text: string, from: string, to: string): Promise<string> {
-    if (typeof Translator === "undefined") {
-      throw new Error("Translator API not available.");
-    }
-    const availability = await Translator.availability({
-      sourceLanguage: from,
-      targetLanguage: to,
-    });
-    if (availability === "unavailable") {
-      throw new Error("Translation unavailable for this language pair.");
-    }
-    const translator = await Translator.create({
-      sourceLanguage: from,
-      targetLanguage: to,
-    });
-    return translator.translate(text);
-  }
-}
-```
-
-In `tsconfig.json` (or `tsconfig.app.json`) keep DOM and ES2020+ support:
-
-```json
-{
-  "compilerOptions": {
-    "lib": ["ES2022", "DOM"]
-  }
-}
-```
-
----
-
-### Vue (TypeScript / Composition API)
+--
 
 Install and use in `<script setup lang="ts">` or composables; global types are recognized.
 
