@@ -91,6 +91,7 @@ Install the package and use the APIs in components or hooks. Global types are av
 
 ```tsx
 // src/hooks/useSummarizer.ts
+/// <reference types="chrome-web-ai-types" />
 import { useState, useCallback } from "react";
 
 export function useSummarizer() {
